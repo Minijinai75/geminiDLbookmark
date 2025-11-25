@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安裝對話下載工具</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+        p { margin-bottom: 1.5rem; color: #666; line-height: 1.5; }
+        
+        /* 這是關鍵的拖曳按鈕樣式 */
+        .bookmarklet-btn {
+            display: inline-block;
+            background-color: #1a73e8;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            cursor: grab; /* 顯示手型游標提示可抓取 */
+            transition: transform 0.1s, box-shadow 0.1s;
+            border: 2px dashed transparent;
+        }
+        .bookmarklet-btn:active { cursor: grabbing; }
+        .bookmarklet-btn:hover {
+            background-color: #1557b0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transform: translateY(-1px);
+        }
+        .hint {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            background: #e8f0fe;
+            padding: 10px;
+            border-radius: 6px;
+            color: #1967d2;
+        }
+        kbd {
+            background-color: #eee;
+            border-radius: 3px;
+            border: 1px solid #b4b4b4;
+            box-shadow: 0 1px 1px rgba(0,0,0,.2), 0 2px 0 0 rgba(255,255,255,.7) inset;
+            color: #333;
+            display: inline-block;
+            font-size: .85em;
+            font-weight: 700;
+            line-height: 1;
+            padding: 2px 4px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>安裝對話下載助手</h1>
+        <p>請將下方的按鈕<br><strong>拖曳</strong>到您的瀏覽器書籤列上：</p>
+        
+        <a class="bookmarklet-btn" href="javascript:(function(){function e(e,t){const n=new Blob([e],{type:&quot;text/plain;charset=utf-8;&quot;}),o=document.createElement(&quot;a&quot;),r=URL.createObjectURL(n);o.href=r,o.download=t,document.body.appendChild(o),o.click(),document.body.removeChild(o),URL.revokeObjectURL(r)}function t(){let t=&quot;&quot;,n=document.querySelector(&quot;.conversation.selected .conversation-title&quot;)||document.querySelector('.conversation.selected [class*=&quot;conversation-title&quot;]')||document.querySelector('[class*=&quot;conversation&quot;][class*=&quot;selected&quot;] .conversation-title');if(n){var o,r,c;t=(null==(o=null==n.childNodes[0]?void 0:n.childNodes[0].textContent)?void 0:o.trim())||(null==(r=null==n.innerText?void 0:n.innerText.split(&quot;\n&quot;)[0])?void 0:r.trim())||(null==(c=n.textContent)?void 0:c.trim())||&quot;&quot;,t=t.replace(/&lt;!---+&gt;/g,&quot;&quot;).trim()}if(!t){let e=document.querySelector('%27[data-test-id=&quot;conversation-title&quot;]%27')||document.querySelector(&quot;h1.conversation-title&quot;)||document.querySelector(&quot;.chat-title&quot;)||document.querySelector('%27[aria-label*=&quot;對話標題&quot;]%27')||document.querySelector('%27[aria-label*=&quot;Conversation title&quot;]%27');var l;e&&(t=(null==(l=e.innerText)?void 0:l.trim())||&quot;&quot;)}t||(t=`對話紀錄_${(new Date).getFullYear()}${((new Date).getMonth()+1).toString().padStart(2,&quot;0&quot;)}${(new Date).getDate().toString().padStart(2,&quot;0&quot;)}`);let a=&quot;Gemini&quot;,s=document.querySelector(&quot;.bot-name-text&quot;)||document.querySelector('%27[data-test-id=&quot;bot-name&quot;]%27')||document.querySelector(&quot;.model-name&quot;);s&&(a=s.innerText.trim());let i=`${a}-${t}`;i=i.replace(/[&lt;&gt;:&quot;/\\|?*]/g,&quot;_&quot;);let u=&quot;&quot;;const d=document.querySelectorAll(&quot;.conversation-container&quot;);if(0===d.length){const e=document.querySelectorAll(&quot;user-query .query-text, [data-test-id=%27user-message%27], .user-message&quot;),t=document.querySelectorAll(&quot;model-response .markdown, [data-test-id=%27model-response%27], .ai-response, .response-content .markdown&quot;);for(let n=0;n<Math.max(e.length,t.length);n++)e[n]&&(u+=`你：\n${e[n].innerText.trim()}\n\n`),t[n]&&(u+=`${a}：\n${t[n].innerText.trim()}\n\n--------------------\n\n`)}else d.forEach(e=>{const t=e.querySelector(&quot;user-query .query-text, [data-test-id=%27user-message%27], .user-message&quot;),n=e.querySelector(&quot;model-response .markdown, [data-test-id=%27model-response%27], .ai-response, .response-content .markdown&quot;),o=e.querySelector(&quot;model-response .bot-name-text, .model-name&quot;);t&&(u+=`你：\n${t.innerText.trim()}\n\n`);if(n){const e=o?o.innerText.trim():a;u+=`${e}：\n${n.innerText.trim()}\n\n--------------------\n\n`}});if(&quot;&quot;!==u.trim()){e(`${i}\n\n${u}`,`${i}.txt`),console.log(`成功下載對話：${i}.txt`);const t=document.createElement(&quot;div&quot;);t.style.cssText=&quot;position: fixed; bottom: 20px; right: 20px; background: #4CAF50; color: white; padding: 16px; border-radius: 4px; z-index: 10000; font-family: sans-serif;&quot;,t.textContent=`已下載：${i}.txt`,document.body.appendChild(t),setTimeout(()=>t.remove(),3e3)}else alert(&quot;找不到任何對話內容可以擷取。\n請確保您在正確的對話頁面上。&quot;),console.error(&quot;無法找到對話內容。&quot;)}try{t()}catch(e){console.error(&quot;擷取對話時發生錯誤：&quot;,e),alert(`擷取對話時發生錯誤：\n${e.message}`)}})();" onclick="return false;">
+            📥 下載對話紀錄
+        </a>
+
+        <div class="hint">
+            找不到書籤列？<br>請按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> (Windows)<br>或 <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> (Mac)
+        </div>
+    </div>
+
+</body>
+</html>
